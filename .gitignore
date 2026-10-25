@@ -1,0 +1,9 @@
+.venv/
+__pycache__/
+*.pyc
+.DS_Store
+repo/rnn-nlu/model_*/
+repo/JointBERT/*_model/
+prepared/jointbert/conda/cached_*
+prepared/rnn-nlu/*vocab*.txt
+prepared/rnn-nlu/*/*.ids*

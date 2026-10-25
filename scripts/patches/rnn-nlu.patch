@@ -1,0 +1,64 @@
+diff --git a/run_multi-task_rnn.py b/run_multi-task_rnn.py
+index af8742a..7afa7d8 100644
+--- a/run_multi-task_rnn.py
++++ b/run_multi-task_rnn.py
+@@ -116,7 +116,8 @@ def get_perf(filename):
+     proc = subprocess.Popen(["perl",
+                             _conlleval],
+                             stdin=subprocess.PIPE,
+-                            stdout=subprocess.PIPE)
++                            stdout=subprocess.PIPE,
++                            universal_newlines=True)
+ 
+     stdout, _ = proc.communicate(''.join(open(filename).readlines()))
+     for line in stdout.split('\n'):
+@@ -226,7 +227,7 @@ def create_model(session,
+         
+ def train():
+   print ('Applying Parameters:')
+-  for k,v in FLAGS.__dict__['__flags'].iteritems():
++  for k,v in FLAGS.__dict__['__flags'].items():
+     print ('%s: %s' % (k, str(v)))
+   print("Preparing data in %s" % FLAGS.data_dir)
+   vocab_path = ''
+@@ -402,6 +403,12 @@ def train():
+                                          tagging_logits[:sequence_length[0]]])
+ 
+             accuracy = float(correct_count)*100/count
++            # dump predictions for conda_eval.py (overwritten every checkpoint)
++            if task['joint'] == 1:
++              with open(os.path.join(result_dir, mode + '.pred.label'), 'w') as f:
++                f.write('\n'.join(hyp_label_list) + '\n')
++              with open(os.path.join(result_dir, mode + '.pred.seq.out'), 'w') as f:
++                f.write('\n'.join(' '.join(t) for t in hyp_tag_list) + '\n')
+             if task['intent'] == 1:
+               print("  %s accuracy: %.2f %d/%d" \
+                     % (mode, accuracy, correct_count, count))
+diff --git a/seq_classification.py b/seq_classification.py
+index 7b319b6..c36151e 100644
+--- a/seq_classification.py
++++ b/seq_classification.py
+@@ -14,7 +14,8 @@ from six.moves import xrange  # pylint: disable=redefined-builtin
+ import tensorflow as tf
+ from tensorflow.python.ops import rnn_cell_impl
+ 
+-linear = rnn_cell_impl._linear
++from tensorflow.contrib.rnn.python.ops import core_rnn_cell
++linear = core_rnn_cell._linear
+ 
+ def attention_single_output_decoder(initial_state, 
+                                     attention_states,
+diff --git a/seq_labeling.py b/seq_labeling.py
+index 0066315..b3e0337 100644
+--- a/seq_labeling.py
++++ b/seq_labeling.py
+@@ -21,7 +21,8 @@ from tensorflow.contrib.legacy_seq2seq import sequence_loss
+ 
+ from tensorflow.python.ops import rnn_cell_impl
+ 
+-linear = rnn_cell_impl._linear
++from tensorflow.contrib.rnn.python.ops import core_rnn_cell
++linear = core_rnn_cell._linear
+ 
+ def _step(time, sequence_length, min_sequence_length, 
+           max_sequence_length, zero_logit, generate_logit):
