@@ -1,0 +1,49 @@
+diff --git a/train.py b/train.py
+index d4e87b0..c30253c 100644
+--- a/train.py
++++ b/train.py
+@@ -4,7 +4,7 @@ import logging
+ import sys
+ import tensorflow as tf
+ import numpy as np
+-from tensorflow.python.ops import rnn_cell_impl
++from tensorflow.contrib.rnn.python.ops import core_rnn_cell as rnn_cell_impl  # TF 1.15: _linear moved here
+ 
+ from utils import createVocabulary
+ from utils import loadVocabulary
+@@ -28,6 +28,7 @@ parser.add_argument("--patience", type=int, default=5, help="Patience to wait be
+ #Model and Vocab
+ parser.add_argument("--dataset", type=str, default=None, help="""Type 'atis' or 'snips' to use dataset provided by us or enter what ever you named your own dataset.
+                 Note, if you don't want to use this part, enter --dataset=''. It can not be None""")
++parser.add_argument("--data_dir", type=str, default='./data', help="Parent directory of the dataset folder.")
+ parser.add_argument("--model_path", type=str, default='./model', help="Path to save model.")
+ parser.add_argument("--vocab_path", type=str, default='./vocab', help="Path to vocabulary files.")
+ 
+@@ -66,9 +67,11 @@ elif arg.dataset == 'atis':
+     print('use atis dataset')
+ else:
+     print('use own dataset: ',arg.dataset)
+-full_train_path = os.path.join('./data',arg.dataset,arg.train_data_path)
+-full_test_path = os.path.join('./data',arg.dataset,arg.test_data_path)
+-full_valid_path = os.path.join('./data',arg.dataset,arg.valid_data_path)
++full_train_path = os.path.join(arg.data_dir,arg.dataset,arg.train_data_path)
++full_test_path = os.path.join(arg.data_dir,arg.dataset,arg.test_data_path)
++full_valid_path = os.path.join(arg.data_dir,arg.dataset,arg.valid_data_path)
++os.makedirs(arg.model_path, exist_ok=True)
++os.makedirs(arg.vocab_path, exist_ok=True)
+ 
+ createVocabulary(os.path.join(full_train_path, arg.input_file), os.path.join(arg.vocab_path, 'in_vocab'))
+ createVocabulary(os.path.join(full_train_path, arg.slot_file), os.path.join(arg.vocab_path, 'slot_vocab'))
+@@ -360,6 +363,12 @@ with tf.Session() as sess:
+             logging.info('Test:')
+             epoch_test_slot, epoch_test_intent, epoch_test_err,test_pred_intent,test_correct_intent,test_pred_slot,test_correct_slot,test_words,test_gate = valid(os.path.join(full_test_path, arg.input_file), os.path.join(full_test_path, arg.slot_file), os.path.join(full_test_path, arg.intent_file))
+ 
++            # dump test predictions for conda_eval.py (overwritten every epoch)
++            with open(os.path.join(arg.model_path, 'test.pred.label'), 'w') as f:
++                f.write('\n'.join(intent_vocab['rev'][i] for i in test_pred_intent) + '\n')
++            with open(os.path.join(arg.model_path, 'test.pred.seq.out'), 'w') as f:
++                f.write('\n'.join(' '.join(s) for s in test_pred_slot) + '\n')
++
+             if epoch_valid_err <= valid_err:
+                 no_improve += 1
+             else:

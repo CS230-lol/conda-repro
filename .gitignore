@@ -7,3 +7,5 @@ repo/JointBERT/*_model/
 prepared/jointbert/conda/cached_*
 prepared/rnn-nlu/*vocab*.txt
 prepared/rnn-nlu/*/*.ids*
+repo/SlotGated-SLU/model_*/
+repo/SlotGated-SLU/vocab_*/
