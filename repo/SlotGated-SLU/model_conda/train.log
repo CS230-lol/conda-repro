@@ -1,0 +1,169 @@
+WARNING:tensorflow:From train.py:180: The name tf.placeholder is deprecated. Please use tf.compat.v1.placeholder instead.
+
+WARNING:tensorflow:From train.py:187: The name tf.variable_scope is deprecated. Please use tf.compat.v1.variable_scope instead.
+
+WARNING:tensorflow:
+The TensorFlow contrib module will not be included in TensorFlow 2.0.
+For more information, please see:
+  * https://github.com/tensorflow/community/blob/master/rfcs/20180907-contrib-sunset.md
+  * https://github.com/tensorflow/addons
+  * https://github.com/tensorflow/io (for I/O related ops)
+If you depend on functionality not listed there, please file an issue.
+
+WARNING:tensorflow:From train.py:85: BasicLSTMCell.__init__ (from tensorflow.python.ops.rnn_cell_impl) is deprecated and will be removed in a future version.
+Instructions for updating:
+This class is equivalent as tf.keras.layers.LSTMCell, and will be replaced by that in Tensorflow 2.0.
+WARNING:tensorflow:From train.py:94: The name tf.get_variable is deprecated. Please use tf.compat.v1.get_variable instead.
+
+WARNING:tensorflow:From train.py:97: bidirectional_dynamic_rnn (from tensorflow.python.ops.rnn) is deprecated and will be removed in a future version.
+Instructions for updating:
+Please use `keras.layers.Bidirectional(keras.layers.RNN(cell))`, which is equivalent to this API
+WARNING:tensorflow:From /usr/local/lib/python3.6/dist-packages/tensorflow_core/python/ops/rnn.py:464: dynamic_rnn (from tensorflow.python.ops.rnn) is deprecated and will be removed in a future version.
+Instructions for updating:
+Please use `keras.layers.RNN(cell)`, which is equivalent to this API
+WARNING:tensorflow:From /usr/local/lib/python3.6/dist-packages/tensorflow_core/python/ops/rnn_cell_impl.py:735: Layer.add_variable (from tensorflow.python.keras.engine.base_layer) is deprecated and will be removed in a future version.
+Instructions for updating:
+Please use `layer.add_weight` method instead.
+WARNING:tensorflow:From /usr/local/lib/python3.6/dist-packages/tensorflow_core/python/ops/rnn_cell_impl.py:739: calling Zeros.__init__ (from tensorflow.python.ops.init_ops) with dtype is deprecated and will be removed in a future version.
+Instructions for updating:
+Call initializer instance with the dtype argument instead of passing it to the constructor
+WARNING:tensorflow:From /usr/local/lib/python3.6/dist-packages/tensorflow_core/python/ops/rnn.py:244: where (from tensorflow.python.ops.array_ops) is deprecated and will be removed in a future version.
+Instructions for updating:
+Use tf.where in 2.0, which has the same broadcast rule as np.where
+WARNING:tensorflow:From /usr/local/lib/python3.6/dist-packages/tensorflow_core/contrib/rnn/python/ops/core_rnn_cell.py:183: calling Constant.__init__ (from tensorflow.python.ops.init_ops) with dtype is deprecated and will be removed in a future version.
+Instructions for updating:
+Call initializer instance with the dtype argument instead of passing it to the constructor
+WARNING:tensorflow:From train.py:207: The name tf.trainable_variables is deprecated. Please use tf.compat.v1.trainable_variables instead.
+
+WARNING:tensorflow:From train.py:208: The name tf.train.AdamOptimizer is deprecated. Please use tf.compat.v1.train.AdamOptimizer instead.
+
+WARNING:tensorflow:From train.py:244: The name tf.train.Saver is deprecated. Please use tf.compat.v1.train.Saver instead.
+
+2026-10-26 05:54:06,491 : WARNING : From train.py:244: The name tf.train.Saver is deprecated. Please use tf.compat.v1.train.Saver instead.
+
+WARNING:tensorflow:From train.py:247: The name tf.Session is deprecated. Please use tf.compat.v1.Session instead.
+
+2026-10-26 05:54:06,521 : WARNING : From train.py:247: The name tf.Session is deprecated. Please use tf.compat.v1.Session instead.
+
+2026-10-26 05:54:06.521772: I tensorflow/core/platform/cpu_feature_guard.cc:142] Your CPU supports instructions that this TensorFlow binary was not compiled to use: AVX2 AVX512F FMA
+2026-10-26 05:54:06.525009: I tensorflow/core/platform/profile_utils/cpu_utils.cc:94] CPU Frequency: 2899960000 Hz
+2026-10-26 05:54:06.525208: I tensorflow/compiler/xla/service/service.cc:168] XLA service 0x17dcab40 initialized for platform Host (this does not guarantee that XLA will be used). Devices:
+2026-10-26 05:54:06.525233: I tensorflow/compiler/xla/service/service.cc:176]   StreamExecutor device (0): Host, Default Version
+WARNING:tensorflow:From train.py:248: The name tf.global_variables_initializer is deprecated. Please use tf.compat.v1.global_variables_initializer instead.
+
+2026-10-26 05:54:06,525 : WARNING : From train.py:248: The name tf.global_variables_initializer is deprecated. Please use tf.compat.v1.global_variables_initializer instead.
+
+2026-10-26 05:54:06,674 : INFO : Training Start
+2026-10-26 05:54:31,292 : INFO : Step: 1515
+2026-10-26 05:54:31,292 : INFO : Epochs: 1
+2026-10-26 05:54:31,292 : INFO : Loss: 0.28159121639796814
+2026-10-26 05:54:31,468 : INFO : Valid:
+2026-10-26 05:54:32,137 : INFO : slot f1: 0
+2026-10-26 05:54:32,137 : INFO : intent accuracy: 91.38187221396731
+2026-10-26 05:54:32,137 : INFO : semantic error(intent, slots are all correct): 87.85289747399703
+2026-10-26 05:54:32,137 : INFO : Test:
+2026-10-26 05:54:34,158 : INFO : slot f1: 0
+2026-10-26 05:54:34,159 : INFO : intent accuracy: 90.65076888789837
+2026-10-26 05:54:34,159 : INFO : semantic error(intent, slots are all correct): 87.60864720303097
+2026-10-26 05:54:57,646 : INFO : Step: 3030
+2026-10-26 05:54:57,646 : INFO : Epochs: 2
+2026-10-26 05:54:57,646 : INFO : Loss: 0.0187467460762986
+2026-10-26 05:54:57,756 : INFO : Valid:
+2026-10-26 05:54:58,369 : INFO : slot f1: 0
+2026-10-26 05:54:58,369 : INFO : intent accuracy: 92.08766716196136
+2026-10-26 05:54:58,369 : INFO : semantic error(intent, slots are all correct): 89.45022288261517
+2026-10-26 05:54:58,369 : INFO : Test:
+2026-10-26 05:55:00,382 : INFO : slot f1: 0
+2026-10-26 05:55:00,382 : INFO : intent accuracy: 91.17450412302206
+2026-10-26 05:55:00,382 : INFO : semantic error(intent, slots are all correct): 88.89012703365277
+2026-10-26 05:55:24,222 : INFO : Step: 4545
+2026-10-26 05:55:24,222 : INFO : Epochs: 3
+2026-10-26 05:55:24,222 : INFO : Loss: 0.007267685351104638
+2026-10-26 05:55:24,331 : INFO : Valid:
+2026-10-26 05:55:24,912 : INFO : slot f1: 0
+2026-10-26 05:55:24,912 : INFO : intent accuracy: 91.97622585438336
+2026-10-26 05:55:24,912 : INFO : semantic error(intent, slots are all correct): 89.48736998514116
+2026-10-26 05:55:24,912 : INFO : Test:
+2026-10-26 05:55:26,960 : INFO : slot f1: 0
+2026-10-26 05:55:26,960 : INFO : intent accuracy: 91.02964118564742
+2026-10-26 05:55:26,960 : INFO : semantic error(intent, slots are all correct): 88.77869400490306
+2026-10-26 05:55:50,448 : INFO : Step: 6060
+2026-10-26 05:55:50,448 : INFO : Epochs: 4
+2026-10-26 05:55:50,448 : INFO : Loss: 0.004183757676767553
+2026-10-26 05:55:50,558 : INFO : Valid:
+2026-10-26 05:55:51,141 : INFO : slot f1: 0
+2026-10-26 05:55:51,141 : INFO : intent accuracy: 91.75334323922733
+2026-10-26 05:55:51,141 : INFO : semantic error(intent, slots are all correct): 89.30163447251115
+2026-10-26 05:55:51,141 : INFO : Test:
+2026-10-26 05:55:53,221 : INFO : slot f1: 0
+2026-10-26 05:55:53,221 : INFO : intent accuracy: 90.82906173389793
+2026-10-26 05:55:53,221 : INFO : semantic error(intent, slots are all correct): 88.61154446177846
+2026-10-26 05:56:16,660 : INFO : Step: 7575
+2026-10-26 05:56:16,660 : INFO : Epochs: 5
+2026-10-26 05:56:16,660 : INFO : Loss: 0.005200869515540905
+2026-10-26 05:56:16,769 : INFO : Valid:
+2026-10-26 05:56:17,353 : INFO : slot f1: 0
+2026-10-26 05:56:17,353 : INFO : intent accuracy: 91.4190193164933
+2026-10-26 05:56:17,353 : INFO : semantic error(intent, slots are all correct): 89.00445765230312
+2026-10-26 05:56:17,354 : INFO : Test:
+2026-10-26 05:56:19,402 : INFO : slot f1: 0
+2026-10-26 05:56:19,402 : INFO : intent accuracy: 90.46133273902385
+2026-10-26 05:56:19,402 : INFO : semantic error(intent, slots are all correct): 88.27724537552932
+2026-10-26 05:56:42,778 : INFO : Step: 9090
+2026-10-26 05:56:42,778 : INFO : Epochs: 6
+2026-10-26 05:56:42,778 : INFO : Loss: 0.0040032458519305295
+WARNING:tensorflow:From /usr/local/lib/python3.6/dist-packages/tensorflow_core/python/training/saver.py:963: remove_checkpoint (from tensorflow.python.training.checkpoint_management) is deprecated and will be removed in a future version.
+Instructions for updating:
+Use standard file APIs to delete files with this prefix.
+2026-10-26 05:56:42,783 : WARNING : From /usr/local/lib/python3.6/dist-packages/tensorflow_core/python/training/saver.py:963: remove_checkpoint (from tensorflow.python.training.checkpoint_management) is deprecated and will be removed in a future version.
+Instructions for updating:
+Use standard file APIs to delete files with this prefix.
+2026-10-26 05:56:42,890 : INFO : Valid:
+2026-10-26 05:56:43,476 : INFO : slot f1: 0
+2026-10-26 05:56:43,476 : INFO : intent accuracy: 90.71322436849925
+2026-10-26 05:56:43,476 : INFO : semantic error(intent, slots are all correct): 88.26151560178306
+2026-10-26 05:56:43,477 : INFO : Test:
+2026-10-26 05:56:45,508 : INFO : slot f1: 0
+2026-10-26 05:56:45,508 : INFO : intent accuracy: 89.77044796077558
+2026-10-26 05:56:45,508 : INFO : semantic error(intent, slots are all correct): 87.68665032315577
+2026-10-26 05:57:08,815 : INFO : Step: 10605
+2026-10-26 05:57:08,815 : INFO : Epochs: 7
+2026-10-26 05:57:08,816 : INFO : Loss: 0.0036340777801903337
+2026-10-26 05:57:08,932 : INFO : Valid:
+2026-10-26 05:57:09,525 : INFO : slot f1: 0
+2026-10-26 05:57:09,525 : INFO : intent accuracy: 90.41604754829123
+2026-10-26 05:57:09,525 : INFO : semantic error(intent, slots are all correct): 88.03863298662704
+2026-10-26 05:57:09,526 : INFO : Test:
+2026-10-26 05:57:11,605 : INFO : slot f1: 0
+2026-10-26 05:57:11,605 : INFO : intent accuracy: 89.6813015377758
+2026-10-26 05:57:11,605 : INFO : semantic error(intent, slots are all correct): 87.58636059728103
+2026-10-26 05:57:35,078 : INFO : Step: 12120
+2026-10-26 05:57:35,078 : INFO : Epochs: 8
+2026-10-26 05:57:35,078 : INFO : Loss: 0.004165531694766316
+2026-10-26 05:57:35,193 : INFO : Valid:
+2026-10-26 05:57:35,778 : INFO : slot f1: 0
+2026-10-26 05:57:35,778 : INFO : intent accuracy: 90.41604754829123
+2026-10-26 05:57:35,778 : INFO : semantic error(intent, slots are all correct): 88.07578008915304
+2026-10-26 05:57:35,779 : INFO : Test:
+2026-10-26 05:57:37,809 : INFO : slot f1: 0
+2026-10-26 05:57:37,809 : INFO : intent accuracy: 89.5587252061511
+2026-10-26 05:57:37,809 : INFO : semantic error(intent, slots are all correct): 87.45264096278137
+batch_size = 16
+data_dir = ../../prepared/jointbert
+dataset = conda
+early_stop = False
+input_file = seq.in
+intent_file = label
+layer_size = 64
+max_epochs = 8
+model_path = model_conda
+model_type = full
+patience = 5
+slot_file = seq.out
+test_data_path = test
+train_data_path = train
+valid_data_path = dev
+vocab_path = vocab_conda
+
+use own dataset:  conda
+EXIT=0

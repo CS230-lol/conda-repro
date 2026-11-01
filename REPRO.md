@@ -1,4 +1,4 @@
-# Reproducing RNN-NLU and Joint BERT on CONDA (paper Table 5)
+# Reproducing RNN-NLU, Slot-gated and Joint BERT on CONDA (paper Table 5)
 
 Run everything below on a Linux GPU/CPU box, not on the laptop.
 
@@ -9,6 +9,7 @@ conda-repro/
   repo/CONDA       dataset (train/valid labelled, test unlabelled)
   repo/rnn-nlu     HadoopIt/rnn-nlu, patched (scripts/patches/rnn-nlu.patch)
   repo/JointBERT   monologg/JointBERT, patched (scripts/patches/jointbert.patch)
+  repo/SlotGated-SLU  MiuLab/SlotGated-SLU @61f0307, patched (scripts/patches/slotgated.patch)
   scripts/prepare_conda.py  csv -> model input formats
   scripts/conda_eval.py     UCA, U-F1(E/I/A/O), T-F1 (+ per slot), JSA
   prepared/        output of prepare_conda.py
@@ -75,11 +76,32 @@ python3 ../../scripts/conda_eval.py \
 - `--max_seq_len 128` keeps WordPiece from truncating long utterances. The default is 50.
 - Ignore JointBERT's own `slot_f1`: seqeval expects BIO tags and CONDA's tags are not BIO. Use `conda_eval.py`.
 
-## 4. Compare with Table 5
+## 4. Slot-gated (Goo et al. 2018, TensorFlow 1.x)
+
+```bash
+cd ~/conda-repro/repo/SlotGated-SLU
+# reuses the RNN-NLU environment (Python 3.7, tensorflow==1.15.5, protobuf==3.20.3), or the TF 1.15.5 Docker image
+../rnn-nlu/.venv/bin/python train.py --data_dir ../../prepared/jointbert --dataset conda \
+  --valid_data_path dev --model_path model_conda --vocab_path vocab_conda \
+  --max_epochs 8 --no_early_stop
+python3 ../../scripts/conda_eval.py \
+  ../../prepared/jointbert/conda/test/label ../../prepared/jointbert/conda/test/seq.out \
+  model_conda/test.pred.label model_conda/test.pred.seq.out
+```
+
+- It reads the same files as JointBERT (`seq.in` / `seq.out` / `label`). `--valid_data_path dev` points it at JointBERT's `dev/` folder.
+- The paper uses 8 epochs. Other settings are the repo defaults (64 units, batch 16, Adam, `--model_type full`).
+- `--no_early_stop` makes the run last all 8 epochs. Test predictions are rewritten after every epoch, so the files you score come from epoch 8.
+- The patch fixes `_linear` for TF 1.15, adds `--data_dir`, creates the model and vocab folders, and dumps test predictions.
+- Ignore the script's own `slot f1`: it expects BIO tags. Use `conda_eval.py`.
+- It does not run on Apple Silicon. TF 1.15 needs AVX, which Rosetta does not provide.
+
+## 5. Compare with Table 5
 
 | Model | UCA | U-F1(E) | U-F1(I) | U-F1(A) | U-F1(O) | T-F1 | JSA |
 |---|---|---|---|---|---|---|---|
 | RNN-NLU (paper) | 0.905 | 0.813 | 0.720 | 0.783 | 0.944 | 0.970 | 0.854 |
+| Slot-gated (paper) | 0.894 | 0.806 | 0.694 | 0.773 | 0.938 | 0.991 | 0.875 |
 | Joint BERT (paper) | 0.921 | 0.872 | 0.768 | 0.800 | 0.954 | 0.989 | 0.895 |
 
 Expect small differences: the test split is different, and one seed is noisy. For a stable number, run JointBERT with 3 values of `--seed` and average.
