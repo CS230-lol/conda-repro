@@ -1,0 +1,12 @@
+{
+  "name": "JointBERT (GPU)",
+  "image": "mcr.microsoft.com/devcontainers/base:ubuntu-22.04",
+  "runArgs": ["--gpus", "all"],
+  "postCreateCommand": "curl -LsSf https://astral.sh/uv/install.sh | sh && cd repo/JointBERT && ~/.local/bin/uv venv -p 3.10 --clear .venv && ~/.local/bin/uv pip install -p .venv torch==2.1.2 transformers==4.30.2 seqeval==1.2.2 pytorch-crf==0.7.2 'numpy<2'",
+  "customizations": {
+    "vscode": {
+      "extensions": ["ms-python.python"],
+      "settings": { "python.defaultInterpreterPath": "repo/JointBERT/.venv/bin/python" }
+    }
+  }
+}

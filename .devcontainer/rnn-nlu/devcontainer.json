@@ -1,0 +1,12 @@
+{
+  // TF 1.15 needs Python <= 3.7, which uv no longer provides, so this uses the official python:3.7 image + pip.
+  // CPU only: TF 1.15 cannot use RTX 30-series GPUs (CUDA 10).
+  "name": "RNN-NLU (TF 1.15, CPU)",
+  "image": "python:3.7-slim-bookworm",
+  "postCreateCommand": "pip install --no-cache-dir tensorflow==1.15.5 protobuf==3.20.3",
+  "customizations": {
+    "vscode": {
+      "extensions": ["ms-python.python"]
+    }
+  }
+}

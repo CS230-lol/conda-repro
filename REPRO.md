@@ -38,9 +38,8 @@ python3 scripts/prepare_conda.py repo/CONDA/data prepared
 
 ```bash
 cd ~/conda-repro/repo/rnn-nlu
-uv venv -p 3.7 .venv
-uv pip install -p .venv "tensorflow==1.15.5" "protobuf==3.20.3"
-.venv/bin/python run_multi-task_rnn.py \
+# env: devcontainer ".devcontainer/rnn-nlu" (python:3.7 image + pip; uv no longer ships 3.7)
+python run_multi-task_rnn.py \
   --data_dir ../../prepared/rnn-nlu --train_dir model_conda \
   --task joint --max_sequence_length 80 \
   --max_training_steps 1200 --steps_per_checkpoint 1200
@@ -53,7 +52,7 @@ python3 ../../scripts/conda_eval.py \
 - `--max_sequence_length` must be greater than the longest utterance (72 tokens). Otherwise `read_data` silently drops long rows and the predictions stop lining up with the gold files.
 - The paper uses 1200 global steps at batch 16. That is less than one epoch, and it is what the paper reports.
 - CPU is enough. TF 1.15 GPU would need CUDA 10.0.
-- If uv cannot fetch Python 3.7, use Docker: `docker run --rm -v ~/conda-repro:/w -w /w/repo/rnn-nlu tensorflow/tensorflow:1.15.5-py3 python run_multi-task_rnn.py ...`
+- Without devcontainers: `docker run --rm -v ~/conda-repro:/w -w /w/repo/rnn-nlu python:3.7-slim-bookworm sh -c 'pip install tensorflow==1.15.5 protobuf==3.20.3 && python run_multi-task_rnn.py ...'`
 - Use a fresh `--train_dir` for each run, because the script resumes from any checkpoint it finds there.
 
 ## 3. Joint BERT (bert-base-uncased, PyTorch)
@@ -72,6 +71,7 @@ python3 ../../scripts/conda_eval.py \
 
 - The paper uses 2 epochs. Other settings are the repo defaults (batch 32, lr 5e-5).
 - 758 steps = 1 epoch (24229 / 32). `--do_eval` loads the last saved checkpoint, so this makes that checkpoint the end of epoch 2. With the default of 200 you would get step 1400.
+- On an 8 GB GPU (for example an RTX 3070), batch 32 at seq 128 may run out of memory. Use `--train_batch_size 16 --gradient_accumulation_steps 2 --logging_steps 757 --save_steps 757` instead. The effective batch is still 32, and one epoch is then 757 optimizer steps.
 - `--max_seq_len 128` keeps WordPiece from truncating long utterances. The default is 50.
 - Ignore JointBERT's own `slot_f1`: seqeval expects BIO tags and CONDA's tags are not BIO. Use `conda_eval.py`.
 
