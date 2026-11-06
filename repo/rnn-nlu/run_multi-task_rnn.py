@@ -227,7 +227,7 @@ def create_model(session,
         
 def train():
   print ('Applying Parameters:')
-  for k,v in FLAGS.__dict__['__flags'].items():
+  for k,v in FLAGS.flag_values_dict().items():
     print ('%s: %s' % (k, str(v)))
   print("Preparing data in %s" % FLAGS.data_dir)
   vocab_path = ''
@@ -451,4 +451,4 @@ def main(_):
     train()
 
 if __name__ == "__main__":
-  tf.app.run()
+  tf.compat.v1.app.run()

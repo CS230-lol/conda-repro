@@ -17,7 +17,7 @@ index af8742a..7afa7d8 100644
  def train():
    print ('Applying Parameters:')
 -  for k,v in FLAGS.__dict__['__flags'].iteritems():
-+  for k,v in FLAGS.__dict__['__flags'].items():
++  for k,v in FLAGS.flag_values_dict().items():
      print ('%s: %s' % (k, str(v)))
    print("Preparing data in %s" % FLAGS.data_dir)
    vocab_path = ''
@@ -34,6 +34,12 @@ index af8742a..7afa7d8 100644
              if task['intent'] == 1:
                print("  %s accuracy: %.2f %d/%d" \
                      % (mode, accuracy, correct_count, count))
+@@ -444,4 +451,4 @@ def main(_):
+     train()
+ 
+ if __name__ == "__main__":
+-  tf.app.run()
++  tf.compat.v1.app.run()
 diff --git a/seq_classification.py b/seq_classification.py
 index 7b319b6..c36151e 100644
 --- a/seq_classification.py

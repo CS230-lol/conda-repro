@@ -4,6 +4,9 @@ __pycache__/
 .DS_Store
 repo/rnn-nlu/model_*/
 repo/JointBERT/*_model/
+prepared/jointbert/cached_*
 prepared/jointbert/conda/cached_*
 prepared/rnn-nlu/*vocab*.txt
 prepared/rnn-nlu/*/*.ids*
+prepared/rnn-nlu/label.txt
+repo/*/eval.log
