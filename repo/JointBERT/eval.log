@@ -1,0 +1,3 @@
+warning: 1 predictions shorter than gold (truncated?); missing tokens count as wrong
+UCA	U-F1(E)	U-F1(I)	U-F1(A)	U-F1(O)	T-F1	T-F1(T)	T-F1(S)	T-F1(C)	T-F1(D)	T-F1(P)	T-F1(O)	JSA
+0.924	0.876	0.751	0.804	0.956	0.983	0.970	0.990	0.969	0.895	0.998	0.992	0.894
